@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>You're on the list | Ember</title>
+    <meta name="theme-color" content="#000000">
+    <link rel="icon" href="{{ url_for('static', filename='images/favicon.svg') }}" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/styles.css') }}">
+</head>
+<body class="page-simple">
+<main>
+    <div class="page-top"><a href="/"><img src="{{ url_for('static', filename='images/ember-logo.svg') }}" alt="Ember" width="104" height="33"></a></div>
+
+    <div class="page-body thanks-card">
+        <p class="eyebrow">Waitlist</p>
+        <div class="page-head">
+            <h1>You're on the list.</h1>
+            <p>Thanks for joining Ember. We'll email you when the beta opens, and in the meantime we'll share what we're building.</p>
+        </div>
+        <p>The community is starting to take shape. Come say hi on Discord and help shape the foundation.</p>
+        <a href="https://discord.gg/jdaqj6Hy" class="btn">Join the Discord</a>
+        <br>
+        <a href="/" class="back-link">&larr; Back to home</a>
+    </div>
+</main>
+<footer class="footer"><div class="wrap footer-inner"><img src="{{ url_for('static', filename='images/ember-logo.svg') }}" alt="Ember" width="84" height="27"><p>&copy; 2026 Ember. All rights reserved.</p></div></footer>
+</body>
+</html>

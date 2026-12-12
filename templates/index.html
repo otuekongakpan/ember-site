@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ember | Music that meets you where you are</title>
+    <meta name="description" content="Ember is a streaming platform for independent music. Mood-based listening, high-fidelity sound, and artists keep 85% of what they earn. Join the waitlist.">
+    <meta name="keywords" content="Ember, indie music, music streaming, waitlist, artist-first">
+    <meta name="author" content="Ember Team">
+    <meta name="theme-color" content="#000000">
+    <link rel="icon" href="{{ url_for('static', filename='images/favicon.svg') }}" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/styles.css', v=3) }}">
+    <script src="{{ url_for('static', filename='scripts/script.js') }}" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+    <nav class="nav wrap" aria-label="Main">
+        <a href="#home" class="brand"><img src="{{ url_for('static', filename='images/ember-logo.svg') }}" alt="Ember" width="112" height="36"></a>
+        <ul class="nav-links">
+            <li><a href="#listeners">Listeners</a></li>
+            <li><a href="#artists">Artists</a></li>
+            <li><a href="#about">Why Ember</a></li>
+            <li><a href="#roadmap">Roadmap</a></li>
+        </ul>
+        <a href="#waitlist" class="btn btn-sm">Join waitlist</a>
+    </nav>
+</header>
+
+<main id="main">
+    <section id="home" class="hero wrap">
+        <p class="eyebrow">A streaming platform for independent music</p>
+        <h1>Music that meets you<br>where you are.</h1>
+        <p class="lede">Tell Ember how you feel and it finds what fits, without trying to fix your mood. Artists keep 85% of what they earn.</p>
+        <div class="hero-actions">
+            <a href="#waitlist" class="btn">Join the waitlist</a>
+            <a href="#calculator" class="btn btn-ghost">See what artists keep</a>
+        </div>
+        <canvas id="viz" class="viz" aria-hidden="true"></canvas>
+        <dl class="facts">
+            <div><dt>85%</dt><dd>of revenue goes to the artist</dd></div>
+            <div><dt>Lossless</dt><dd>audio with Dolby Atmos support</dd></div>
+            <div><dt>Clans</dt><dd>where fans and artists build together</dd></div>
+        </dl>
+    </section>
+
+    <section id="calculator" class="wrap demo">
+        <div class="section-head">
+            <p class="eyebrow">Artist calculator</p>
+            <h2>See what you'd keep.</h2>
+            <p>Use your own numbers. We don't guess what other platforms pay, so that part is yours to set.</p>
+        </div>
+        <div class="calc">
+            <div class="calc-inputs">
+                <div class="field">
+                    <label for="calc-streams">Monthly streams</label>
+                    <input id="calc-streams" type="number" min="0" step="1000" value="100000" inputmode="numeric">
+                    <input id="calc-streams-range" type="range" min="0" max="2000000" step="5000" value="100000" aria-label="Monthly streams slider">
+                </div>
+                <div class="field">
+                    <label for="calc-rate">Revenue per 1,000 streams ($)</label>
+                    <input id="calc-rate" type="number" min="0" step="0.1" value="4" inputmode="decimal">
+                    <small>An example figure. Check your own statements, since rates vary by platform and country.</small>
+                </div>
+                <div class="field">
+                    <label for="calc-share">Share you keep today (%)</label>
+                    <input id="calc-share" type="number" min="0" max="100" step="1" value="50" inputmode="numeric">
+                    <small>Look at your distributor or label agreement for the real number.</small>
+                </div>
+            </div>
+            <div class="calc-result" aria-live="polite">
+                <p class="calc-label">With Ember, you keep 85%</p>
+                <p class="calc-big" id="out-ember">$0</p>
+                <p class="calc-sub">per month &middot; <span id="out-ember-year">$0</span> a year</p>
+                <dl class="calc-lines">
+                    <div><dt>Total revenue from your streams</dt><dd id="out-gross">$0</dd></div>
+                    <div><dt>What you keep today</dt><dd id="out-today">$0</dd></div>
+                    <div class="diff"><dt>Extra with Ember, per month</dt><dd id="out-diff">$0</dd></div>
+                    <div class="diff"><dt>Extra with Ember, per year</dt><dd id="out-diff-year">$0</dd></div>
+                </dl>
+            </div>
+        </div>
+        <p class="note">Illustration only. It uses the numbers you enter and Ember's planned 85% artist share, which may change during closed beta.</p>
+    </section>
+
+    <section id="listeners" class="wrap block">
+        <div class="section-head">
+            <p class="eyebrow">For listeners</p>
+            <h2>Listen deeper.</h2>
+            <p>Streaming that pays attention to how you feel, and gives you a reason to care about the artists behind the music.</p>
+        </div>
+        <ol class="rows">
+            <li><h3>Mood-based discovery</h3><p>Ember reads your mood, your taste and the time of day, then picks what fits.</p></li>
+            <li><h3>High-fidelity playback</h3><p>Lossless audio with Dolby Atmos support, so a track sounds like it's in the room with you.</p></li>
+            <li><h3>Synced lyrics</h3><p>Lyrics move with the song, line by line, so you stay inside the story.</p></li>
+            <li><h3>Karaoke mode</h3><p>Pull the vocals down with a built-in filter and sing over the instrumental.</p></li>
+            <li><h3>Clans</h3><p>Join the Clan of an artist you follow. Take part in live sound battles and group challenges, and push them up the charts together.</p></li>
+            <li><h3>Loyalty badges</h3><p>Permanent badges on your profile show how long you've been backing an artist.</p></li>
+        </ol>
+    </section>
+
+    <section id="artists" class="wrap block">
+        <div class="section-head">
+            <p class="eyebrow">For artists</p>
+            <h2>Keep what you earn.</h2>
+        </div>
+        <div class="stat">
+            <span class="stat-num">85%</span>
+            <p>of streaming and purchase revenue stays with the artist, from the very first play.</p>
+        </div>
+        <ol class="rows">
+            <li><h3>Your own Clan</h3><p>Own your core fanbase. Host listening spaces, see how your Clan engages, and reward your most loyal fans directly.</p></li>
+            <li><h3>Analytics</h3><p>Live data on how long people listen, where they skip, and what they replay.</p></li>
+            <li><h3>Heatmaps</h3><p>Watch your music spread across a world map as new clusters light up.</p></li>
+            <li><h3>Emotional trends</h3><p>See which moods listeners are in when they play your work.</p></li>
+            <li><h3>Stem uploads</h3><p>Share stems and separate channels for remixes, production breakdowns or spatial mixes.</p></li>
+            <li><h3>Release scheduling</h3><p>Drag and drop singles, bigger projects and distribution dates on one dashboard.</p></li>
+            <li><h3>Direct fan messaging</h3><p>Message your whole Clan at once about new releases, shows and merch. Every fan who follows you sees it, with no algorithm deciding who does.</p></li>
+            <li><h3>Merch and ticketing</h3><p>Sell merch, show tickets and exclusive releases straight from your Ember page, so your fans never have to leave to support you.</p></li>
+        </ol>
+        <p class="note">Features, rewards and terms are plans, and may change during closed beta.</p>
+    </section>
+
+    <section id="about" class="wrap block about">
+        <div class="section-head">
+            <p class="eyebrow">Why Ember</p>
+            <h2>Music was never meant to be background noise.</h2>
+        </div>
+        <div class="about-body">
+            <p>Today's platforms treat songs as disposable content and artists as inputs to an algorithm. We think that's backwards.</p>
+            <p>Ember is built for deep listening, a fair economy for the people who make the music, and communities where fans and artists build something together through Clans.</p>
+            <p class="closing">Welcome to Ember.</p>
+        </div>
+        <div class="trio">
+            <div><h3>Vision</h3><p>Give creators their agency back and listeners their depth back, so music is something you feel and not just something that plays.</p></div>
+            <div><h3>Mission</h3><p>Build an independent, high-fidelity platform that sends 85% of revenue straight to artists and rewards deep listening over passive scrolling.</p></div>
+            <div><h3>Purpose</h3><p>Protect the bond between artist and fan. Clans give that loyalty a home, and the emotion in the music is respected, not packaged.</p></div>
+        </div>
+    </section>
+
+    <section id="roadmap" class="wrap block">
+        <div class="section-head">
+            <p class="eyebrow">Roadmap</p>
+            <h2>The next 36 months.</h2>
+            <p>From a private build to a public music network.</p>
+        </div>
+        <ol class="steps">
+            <li class="current"><span class="when">Year 1 · Now</span><h3>Foundation</h3><p>Mapping the mood-response engine, designing the user journeys, and building this founding waitlist.</p></li>
+            <li><span class="when">Year 2</span><h3>Beta</h3><p>A private closed beta aiming for 5,000 listeners and 500 artists, iOS and Android apps, and artist tipping.</p></li>
+            <li><span class="when">Year 3</span><h3>Launch</h3><p>Public launch, subscription tiers, a mood curation API for licensing, and live Ember IRL sessions.</p></li>
+        </ol>
+    </section>
+
+    <section id="contact" class="wrap block capture">
+        <div id="waitlist" class="capture-inner">
+            <div class="section-head">
+                <p class="eyebrow">Waitlist</p>
+                <h2>Get in early.</h2>
+                <p>Join the founding waitlist before the beta opens.</p>
+            </div>
+            <ul class="perks">
+                <li><h3>Early access</h3><p>Priority entry to the Ember dashboard and the listener and creator tools.</p></li>
+                <li><h3>A say in the roadmap</h3><p>Help shape the future of independent sound infrastructure.</p></li>
+                <li><h3>Straight from us</h3><p>Updates, private Clan invites and pre-launch perks before the public rollout.</p></li>
+            </ul>
+            <form class="waitlist-form" action="/" method="POST">
+                <label class="sr" for="name">Your name</label>
+                <input id="name" type="text" name="name" placeholder="Your name" autocomplete="name" required>
+                <label class="sr" for="email">Your email</label>
+                <input id="email" type="email" name="email" placeholder="Your email" autocomplete="email" required>
+                <button type="submit" class="btn waitlist-submit-btn">Join waitlist</button>
+                <div id="loading-doughnut" style="display:none;"><div class="spinner"></div></div>
+            </form>
+            <p class="support-link">Want to back Ember before launch? <a href="/support">See ways to support</a></p>
+        </div>
+    </section>
+</main>
+
+<footer class="footer">
+    <div class="wrap footer-inner">
+        <img src="{{ url_for('static', filename='images/ember-logo.svg') }}" alt="Ember" width="84" height="27">
+        <p>&copy; 2026 Ember. All rights reserved.</p>
+    </div>
+</footer>
+</body>
+</html>

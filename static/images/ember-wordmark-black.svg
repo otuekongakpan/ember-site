@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-72 -25 900 300" width="900" height="300">
+<title>ember</title>
+<rect x="-72" y="-25" width="900" height="300" fill="#ffffff"/>
+<path d="M30 172 H130 A50 50 0 1 0 80 220 C125 222 185 200 190 150 A30 30 0 0 1 250 150 V220 V150 A30 30 0 0 1 310 150 V220 C335 222 352 190 360 150 C366 110 372 60 380 30 V220 H430 A50 50 0 1 0 380 170 V220 H430 C462 222 490 204 510 172 H610 A50 50 0 1 0 560 220 C605 222 665 200 670 150 V220 V150 C670 130 692 118 728 124" fill="none" stroke="#000000" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
